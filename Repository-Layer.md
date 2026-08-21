@@ -4,7 +4,6 @@
 
 This is the only layer allowed to talk to the database. Everything above it asks the repository for data and never touches SQL.
 
-Status in this repo: ❌ **not built yet.** This is the next thing to write.
 
 ---
 
@@ -152,4 +151,4 @@ Once the file exists, restart and check the **Beans** panel in the VS Code Sprin
 
 ---
 
-Next: [[Controller Layer]] — exposing this over HTTP. Or read [[Service Layer]] to understand what sits between them and why we are skipping it for now.
+Next: [[Controller Layer]] — exposing this over HTTP. Or read [[Service Layer]] to understand what sits between them, and why this project does not have one.

@@ -1,6 +1,6 @@
 # Big Back Behavior — Developer Wiki
 
-A calorie and macro tracking API built with Java 17, Spring Boot 4, and (currently) an in-memory H2 database.
+A calorie and macro tracking API built with Java 17, Spring Boot 4, and an in-memory H2 database (PostgreSQL is the production target).
 
 This wiki exists to explain **how the application is organised** so that anyone picking up the codebase knows where a given piece of code belongs and why.
 
@@ -12,12 +12,14 @@ If you are new to Spring Boot, read the pages in order. If you just need a defin
 
 A Spring Boot application is conventionally split into four layers. Each layer has one job and only talks to the layer directly below it.
 
-| Layer | Its one job | Answers the question | Status in this repo |
-| --- | --- | --- | --- |
-| [[Model Layer]] | Define the data | *What is a food log?* | ✅ `FoodLog.java` |
-| [[Repository Layer]] | Read and write the data | *How do I get it out of the database?* | ❌ Not built yet |
-| [[Service Layer]] | Apply business rules | *Is this allowed? What does it mean?* | ❌ Deliberately skipped for now |
-| [[Controller Layer]] | Speak HTTP | *What URL does the outside world call?* | ❌ Not built yet |
+| Layer | Its one job | Answers the question |
+| --- | --- | --- |
+| [[Model Layer]] | Define the data | *What is a food log?* |
+| [[Repository Layer]] | Read and write the data | *How do I get it out of the database?* |
+| [[Service Layer]] | Apply business rules | *Is this allowed? What does it mean?* |
+| [[Controller Layer]] | Speak HTTP | *What URL does the outside world call?* |
+
+The [[Service Layer]] is deliberately absent until there is a real business rule to put in it — that page explains why.
 
 The rule that makes this useful: **dependencies point downward only.**
 
@@ -51,17 +53,17 @@ Only the middle three boxes are code anyone on this project writes. Everything e
 
 ---
 
-## Current state of the codebase
+## What is built right now
 
-```
-src/main/java/com/example/demo/
-├── DemoApplication.java     the entry point
-└── FoodLog.java             the model
-```
+This wiki does not track build status, on purpose. A status line here is wrong the moment someone merges a pull request, and nothing in either repository would notice — so the question is answered by three places that update themselves:
 
-The application boots, connects to H2, and creates a `FOOD_LOG` table from `FoodLog.java`. But there is **no way to reach that table over HTTP yet** — no repository, no controller. Visiting `http://localhost:8081/` returns Spring's default error page because nothing is mapped to it.
+| Question | Where it is answered |
+| --- | --- |
+| What exists? | [the source tree](https://github.com/AxcelT/Big-Back-Behavior/tree/main/src/main/java/com/example/demo) |
+| What is being worked on next? | [the project board](https://github.com/users/AxcelT/projects/5) |
+| What is known to be broken? | [open issues](https://github.com/AxcelT/Big-Back-Behavior/issues) |
 
-Next step: build the [[Repository Layer]], then the [[Controller Layer]]. The [[Service Layer]] can wait until there are real rules to enforce.
+These pages explain how each layer works and why it is shaped the way it is. That does not change when a layer lands.
 
 ---
 

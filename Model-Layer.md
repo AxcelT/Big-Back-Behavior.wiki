@@ -4,11 +4,12 @@
 
 Also called the *entity* layer or the *domain* layer. A model class describes a shape of data — its fields, their types, and how it maps to a database table. It contains no HTTP code, no SQL, and ideally no business logic.
 
-Status in this repo: ✅ **built** — `src/main/java/com/example/demo/FoodLog.java`
 
 ---
 
-## The class we have
+## The entity
+
+> Illustrative. The file itself is [FoodLog.java](https://github.com/AxcelT/Big-Back-Behavior/blob/main/src/main/java/com/example/demo/FoodLog.java).
 
 ```java
 package com.example.demo;
@@ -159,7 +160,7 @@ spring.h2.console.enabled=true
 
 Restart, open `http://localhost:8081/h2-console`, and set the JDBC URL to `jdbc:h2:mem:testdb` (user `sa`, no password). You will find a `FOOD_LOG` table with `ID`, `FOOD_NAME`, and `CALORIES` columns — generated entirely from the Java class.
 
-Note that the database is **in memory**: everything is discarded when the app stops. That is intentional for now.
+Note that the database is **in memory**: everything is discarded when the app stops. That is a deliberate choice while the schema is still moving — see the project's decision record.
 
 ---
 

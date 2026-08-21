@@ -4,11 +4,12 @@
 
 The controller is the boundary between the outside world and the application. It is the only layer that knows URLs, HTTP verbs, and status codes exist.
 
-Status in this repo: ❌ **not built yet.** This is why `http://localhost:8081/` currently returns Spring's default error page — no controller means no routes.
 
 ---
 
 ## A complete controller
+
+> **This sample is illustrative, not a mirror of the source.** It shows the shape this layer should take — including `201 Created`, `404 Not Found`, and the full set of CRUD routes. The code actually in the repository is [FoodLogController.java](https://github.com/AxcelT/Big-Back-Behavior/blob/main/src/main/java/com/example/demo/FoodLogController.java); where the two differ, the difference is work not yet done, not an error on this page.
 
 ```java
 package com.example.demo;

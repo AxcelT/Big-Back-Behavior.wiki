@@ -4,7 +4,7 @@
 
 The service layer is where decisions live. Not "how do I fetch a row" (that is the [[Repository Layer]]) and not "what URL is this" (that is the [[Controller Layer]]), but *what the application actually means* — what is allowed, what happens when, and what several steps combined add up to.
 
-Status in this repo: ❌ **not built, and deliberately so.** Read the section on when to add it.
+This layer is added the moment a real business rule exists, and not before — see [Why this project does not have one yet](#why-this-project-does-not-have-one-yet).
 
 ---
 
