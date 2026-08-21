@@ -90,6 +90,8 @@ A lightweight database that runs **inside** your application's memory. No instal
 
 The eventual production target for this project is PostgreSQL. In principle that swap is a configuration change, because JPA sits in between.
 
+One thing must happen **before** that swap, not after: adopt a migration tool (Flyway or Liquibase). Hibernate currently creates the schema from the entity classes at every startup, which is fine against a database that is thrown away each run and unacceptable against one that keeps your data. Retrofitting migrations onto a schema that already exists is the painful order to do it in — so the migration tool arrives first, while there is still nothing to lose.
+
 ---
 
 ## Web
